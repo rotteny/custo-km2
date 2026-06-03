@@ -22,7 +22,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const btnSalvar = document.getElementById('btnSalvar');
 
     // Estado inicial do sistema (valores padrão)
-    // Estes são os valores DEFAULTS se não houver nada salvo
     let automovelDefault = {
         km_mes: 5000,
         valor: 50000,
@@ -51,7 +50,6 @@ document.addEventListener('DOMContentLoaded', () => {
     let taxaAplicativo = taxaAplicativoDefault;
 
     // --- Funções de Cálculo ---
-    // (Estas funções permanecem as mesmas, pois a lógica de cálculo já está correta)
     function calcularCustoVeiculo() {
         const depreciacaoAnual = (automovel.valor * automovel.depreciacao) / 100;
         const depreciacaoPorKm = automovel.km_mes ? depreciacaoAnual / (automovel.km_mes * 12) : 0;
@@ -107,7 +105,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // --- Funções de Sincronização e Eventos ---
 
-    // Atualiza os campos do HTML com os valores do estado atual (automovel, combustivel, taxaAplicativo)
+    // Atualiza os campos do HTML com os valores do estado atual
     function renderizarCampos() {
         inputs.taxaAplicativo.value = taxaAplicativo;
         inputs.kmMes.value = automovel.km_mes;
@@ -128,10 +126,86 @@ document.addEventListener('DOMContentLoaded', () => {
         atualizarCustoTotalDisplay();
     }
 
-    // Atualiza o campo de custo total no display
+    // Atualiza o display do custo total e também o breakdown de custos e estatísticas estimadas
     function atualizarCustoTotalDisplay() {
-        const total = calcularCustoTotal();
+        const cFuel = calcularCustoCombustivel();
+        const cVeiculo = calcularCustoVeiculo();
+        const cLucro = calcularCustoLucro();
+        const cManutencao = calcularCustoPneus() + calcularCustoOleo() + calcularCustoOutros();
+        const cTaxas = calcularCustoTerceiros();
+        
+        const custoBase = cFuel + cVeiculo + cLucro + cManutencao + cTaxas;
+        const factor = 1 + (taxaAplicativo / 100);
+        const total = custoBase * factor;
+        
+        // Exibe o Custo Total por Km
         inputs.custoTotalKm.value = `R$ ${total.toFixed(2).replace('.', ',')}`;
+
+        // Valores finais ponderados pela taxa do aplicativo
+        const fuelFinal = cFuel * factor;
+        const veiculoFinal = cVeiculo * factor;
+        const lucroFinal = cLucro * factor;
+        const manutencaoFinal = cManutencao * factor;
+        const taxasFinal = cTaxas * factor;
+
+        // Porcentagens de cada categoria de custo
+        const pctFuel = total > 0 ? (fuelFinal / total) * 100 : 0;
+        const pctVeiculo = total > 0 ? (veiculoFinal / total) * 100 : 0;
+        const pctLucro = total > 0 ? (lucroFinal / total) * 100 : 0;
+        const pctManutencao = total > 0 ? (manutencaoFinal / total) * 100 : 0;
+        const pctTaxas = total > 0 ? (taxasFinal / total) * 100 : 0;
+
+        // Atualização gráfica do breakdown (porcentagens e valores em R$)
+        const elFuelVal = document.getElementById('breakdown-combustivel-val');
+        const elFuelBar = document.getElementById('breakdown-combustivel-bar');
+        if (elFuelVal && elFuelBar) {
+            elFuelVal.textContent = `R$ ${fuelFinal.toFixed(2).replace('.', ',')} (${pctFuel.toFixed(1)}%)`;
+            elFuelBar.style.width = `${pctFuel}%`;
+        }
+
+        const elVeiculoVal = document.getElementById('breakdown-veiculo-val');
+        const elVeiculoBar = document.getElementById('breakdown-veiculo-bar');
+        if (elVeiculoVal && elVeiculoBar) {
+            elVeiculoVal.textContent = `R$ ${veiculoFinal.toFixed(2).replace('.', ',')} (${pctVeiculo.toFixed(1)}%)`;
+            elVeiculoBar.style.width = `${pctVeiculo}%`;
+        }
+
+        const elLucroVal = document.getElementById('breakdown-lucro-val');
+        const elLucroBar = document.getElementById('breakdown-lucro-bar');
+        if (elLucroVal && elLucroBar) {
+            elLucroVal.textContent = `R$ ${lucroFinal.toFixed(2).replace('.', ',')} (${pctLucro.toFixed(1)}%)`;
+            elLucroBar.style.width = `${pctLucro}%`;
+        }
+
+        const elManutencaoVal = document.getElementById('breakdown-manutencao-val');
+        const elManutencaoBar = document.getElementById('breakdown-manutencao-bar');
+        if (elManutencaoVal && elManutencaoBar) {
+            elManutencaoVal.textContent = `R$ ${manutencaoFinal.toFixed(2).replace('.', ',')} (${pctManutencao.toFixed(1)}%)`;
+            elManutencaoBar.style.width = `${pctManutencao}%`;
+        }
+
+        const elTaxasVal = document.getElementById('breakdown-taxas-val');
+        const elTaxasBar = document.getElementById('breakdown-taxas-bar');
+        if (elTaxasVal && elTaxasBar) {
+            elTaxasVal.textContent = `R$ ${taxasFinal.toFixed(2).replace('.', ',')} (${pctTaxas.toFixed(1)}%)`;
+            elTaxasBar.style.width = `${pctTaxas}%`;
+        }
+
+        // Estatísticas estimadas
+        const elCustoOperacional = document.getElementById('stat-custo-operacional');
+        if (elCustoOperacional) {
+            // Custo operacional exclui o lucro/salário desejado
+            const custoOperacionalKm = (cFuel + cVeiculo + cManutencao + cTaxas) * factor;
+            const custoOperacionalMensal = custoOperacionalKm * automovel.km_mes;
+            elCustoOperacional.textContent = `R$ ${custoOperacionalMensal.toFixed(2).replace('.', ',')}`;
+        }
+
+        const elFaturamentoMinimo = document.getElementById('stat-faturamento-minimo');
+        if (elFaturamentoMinimo) {
+            // Faturamento mínimo inclui o lucro/salário desejado
+            const faturamentoMinimoMensal = total * automovel.km_mes;
+            elFaturamentoMinimo.textContent = `R$ ${faturamentoMinimoMensal.toFixed(2).replace('.', ',')}`;
+        }
     }
 
     // Carrega dados do localStorage ou usa defaults
@@ -140,18 +214,20 @@ document.addEventListener('DOMContentLoaded', () => {
         const savedCombustivel = localStorage.getItem('combustivelData');
         const savedTaxa = localStorage.getItem('taxaAplicativo');
 
-        // Se houver dados salvos, carrega. Caso contrário, usa os defaults definidos no script.
         automovel = savedAutomovel ? JSON.parse(savedAutomovel) : { ...automovelDefault };
         combustivel = savedCombustivel ? JSON.parse(savedCombustivel) : { ...combustivelDefault };
         taxaAplicativo = savedTaxa ? parseFloat(savedTaxa) : taxaAplicativoDefault;
 
-        renderizarCampos(); // Renderiza os dados carregados ou defaults na tela
+        // Garante compatibilidade/migração no caso de chave pneus_vida desatualizada
+        if (automovel.vida_util_pneus && !automovel.pneus_vida) {
+            automovel.pneus_vida = automovel.vida_util_pneus;
+        }
+
+        renderizarCampos();
     }
 
-    // Salva dados do localStorage
+    // Salva dados no localStorage com feedback visual dinâmico
     function salvarDados() {
-        // Itera sobre os inputs e atualiza os objetos 'automovel', 'combustivel' e 'taxaAplicativo'
-        // com os valores ATUAIS do formulário antes de salvar.
         taxaAplicativo = parseFloat(inputs.taxaAplicativo.value) || 0;
         combustivel.valor = parseFloat(inputs.valorCombustivel.value) || 0;
         automovel.consumo_combustivel = parseFloat(inputs.consumoCombustivel.value) || 0;
@@ -163,21 +239,41 @@ document.addEventListener('DOMContentLoaded', () => {
         automovel.licenciamento = parseFloat(inputs.licenciamentoAnual.value) || 0;
         automovel.seguro = parseFloat(inputs.seguroAnual.value) || 0;
         automovel.pneus_custo = parseFloat(inputs.custoPneus.value) || 0;
-        automovel.vida_util_pneus = parseFloat(inputs.vidaUtilPneus.value) || 0; // Correção no nome da propriedade
+        automovel.pneus_vida = parseFloat(inputs.vidaUtilPneus.value) || 0;
         automovel.oleo_custo = parseFloat(inputs.custoOleo.value) || 0;
         automovel.oleo_frequencia = parseFloat(inputs.frequenciaOleo.value) || 0;
         automovel.outros = parseFloat(inputs.manutencaoAnual.value) || 0;
 
-
         localStorage.setItem('automovelData', JSON.stringify(automovel));
         localStorage.setItem('combustivelData', JSON.stringify(combustivel));
         localStorage.setItem('taxaAplicativo', taxaAplicativo.toString());
-        alert('Informações salvas com sucesso!');
-        atualizarCustoTotalDisplay(); // Re-calcula e exibe após salvar (garantia)
+        
+        atualizarCustoTotalDisplay();
+
+        // Feedback suave de salvamento no próprio botão
+        if (btnSalvar) {
+            const originalHTML = btnSalvar.innerHTML;
+            btnSalvar.disabled = true;
+            btnSalvar.innerHTML = `<i class="bi bi-check-circle-fill me-2"></i> Salvo com Sucesso!`;
+            
+            // Adiciona classe de animação ou estilização rápida se necessário
+            btnSalvar.classList.remove('btn-primary');
+            btnSalvar.style.backgroundColor = '#059669';
+            btnSalvar.style.borderColor = '#059669';
+            btnSalvar.style.color = '#ffffff';
+
+            setTimeout(() => {
+                btnSalvar.disabled = false;
+                btnSalvar.innerHTML = originalHTML;
+                btnSalvar.style.backgroundColor = '';
+                btnSalvar.style.borderColor = '';
+                btnSalvar.style.color = '';
+                btnSalvar.classList.add('btn-primary');
+            }, 2000);
+        }
     }
 
     // --- Event Listeners ---
-    // Adiciona listener para todos os campos de input
     Object.keys(inputs).forEach(key => {
         if (inputs[key] !== inputs.custoTotalKm) {
             inputs[key].addEventListener('input', (event) => {
@@ -190,7 +286,6 @@ document.addEventListener('DOMContentLoaded', () => {
                     }
                 }
 
-                // Ajusta os valores diretamente nos objetos automovel, combustivel e taxaAplicativo
                 switch (event.target.id) {
                     case 'taxaAplicativo':
                         taxaAplicativo = value;
@@ -213,12 +308,13 @@ document.addEventListener('DOMContentLoaded', () => {
                     case 'manutencaoAnual':
                         automovel.outros = value;
                         break;
-                    case 'vidaUtilPneus': // Mapeamento correto
+                    case 'vidaUtilPneus':
                         automovel.pneus_vida = value;
                         break;
                     default:
+                        // Converte CamelCase do ID para snake_case da propriedade do estado
                         const propName = event.target.id.replace(/([A-Z])/g, '_$1').toLowerCase();
-                        if (automovel.hasOwnProperty(propName)) { // Só atualiza se a propriedade existir
+                        if (automovel.hasOwnProperty(propName)) {
                             automovel[propName] = value;
                         }
                         break;
@@ -230,6 +326,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
     btnSalvar.addEventListener('click', salvarDados);
 
-    // Carrega os dados ao iniciar a página ou renderiza os padrões
+    // Carrega e renderiza
     carregarDados();
 });

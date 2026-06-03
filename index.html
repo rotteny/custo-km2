@@ -7,189 +7,285 @@
     <link rel="icon" href="favicon.ico" type="image/x-icon">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-    <style>
-        body {
-            background-color: #f8f9fa;
-        }
-        .header {
-            background-color: #e9ecef;
-            padding: 20px 0;
-            border-bottom: 1px solid #dee2e6;
-        }
-        .title {
-            color: #0d6efd; /* Cor primária do Bootstrap */
-        }
-        .form-section {
-            background-color: #ffffff;
-            padding: 20px;
-            border-radius: 8px;
-            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-            margin-bottom: 20px;
-        }
-        .fixed-bottom-bar {
-            position: fixed;
-            bottom: 0;
-            width: 100%;
-            background-color: #e9ecef;
-            padding: 10px 0;
-            border-top: 1px solid #dee2e6;
-            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
-            z-index: 1030; /* Garante que fique acima de outros elementos do Bootstrap */
-        }
-        .form-control[readonly] {
-            background-color: #ffeeba; /* Um amarelo suave para campos de leitura */
-        }
-        /* Margem inferior extra para mobile para evitar que os botões fiquem escondidos */
-        @media (max-width: 767.98px) {
-            main.container {
-                padding-bottom: 100px; /* Aumentado para garantir visibilidade */
-            }
-            /* Ajuste a margem inferior dos próprios botões para empurrá-los um pouco mais para cima */
-            .d-grid.gap-2.d-md-flex.justify-content-md-center.mb-5 {
-                margin-bottom: 2rem !important; /* Pode ser necessário ajustar */
-            }
-        }
-        /* Ajuste para desktop se necessário, embora a barra fixa seja mais comum em mobile */
-        @media (min-width: 768px) {
-            main.container {
-                padding-bottom: 100px; /* Margem padrão para desktop */
-            }
-        }
-    </style>
+    
+    <!-- Custom Style Sheet -->
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
+    <!-- Ambient Glowing Background Blobs -->
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+
     <div class="container-fluid">
         <header class="header text-center">
-            <h1 class="title display-4"><i class="bi bi-car-front-fill me-2"></i> Quanto Custa o Seu Km?</h1>
-            <p class="text-muted">Produzido por George Rotteny <br> grotteny@hotmail.com</p>
+            <h1 class="title display-5"><i class="bi bi-car-front-fill me-2 text-primary"></i> Quanto Custa o Seu Km?</h1>
+            <p class="text-muted">Produzido por George Rotteny &bull; grotteny@hotmail.com</p>
         </header>
 
-        <main class="container mt-4">
-            <div class="row justify-content-center">
-                <div class="col-md-8 col-lg-6">
+        <main class="container">
+            <div class="row g-4 justify-content-center">
+                
+                <!-- Left Column: Inputs Form (7/12 width on large screens) -->
+                <div class="col-lg-7">
+                    
                     <div class="form-section">
-                        <h2 class="mb-3 text-primary">Informações Gerais</h2>
-
+                        <h2 class="text-primary">Informações Gerais</h2>
                         <div class="mb-3">
                             <label for="taxaAplicativo" class="form-label">Taxa do Aplicativo (%)</label>
-                            <input type="number" class="form-control" id="taxaAplicativo" value="10" min="0" step="0.01">
-                            <small class="form-text text-muted">Taxa cobrada pelo aplicativo. Corridas feitas no particular podem usar taxa de 0%.</small>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="bi bi-percent"></i></span>
+                                <input type="number" class="form-control" id="taxaAplicativo" value="10" min="0" step="0.01">
+                            </div>
+                            <small class="form-text">Taxa cobrada pelo aplicativo. Use 0% para corridas particulares.</small>
                         </div>
                     </div>
 
                     <div class="form-section">
-                        <h2 class="mb-3 text-primary">Dados do Veículo</h2>
+                        <h2 class="text-primary">Dados do Veículo</h2>
 
-                        <div class="mb-3">
-                            <label for="kmMes" class="form-label">Km/Mês (Km)</label>
-                            <input type="number" class="form-control" id="kmMes" value="5000" min="0" step="1">
-                            <small class="form-text text-muted">Média de Km percorridos durante um mês.</small>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="kmMes" class="form-label">Km/Mês (Km)</label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="bi bi-speedometer2"></i></span>
+                                    <input type="number" class="form-control" id="kmMes" value="5000" min="0" step="1">
+                                </div>
+                                <small class="form-text">Média de Km percorridos no mês.</small>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label for="valorVeiculo" class="form-label">Valor do Veículo (R$)</label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="bi bi-cash"></i></span>
+                                    <input type="number" class="form-control" id="valorVeiculo" value="50000" min="0" step="0.01">
+                                </div>
+                                <small class="form-text">Valor FIPE/atual para depreciação.</small>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="depreciacao" class="form-label">Depreciação Anual (%)</label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="bi bi-graph-down"></i></span>
+                                    <input type="number" class="form-control" id="depreciacao" value="12" min="0" step="0.01">
+                                </div>
+                                <small class="form-text">Média de 10% a 20% ao ano para App.</small>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label for="financiamento" class="form-label">Financiamento / Consórcio (R$)</label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="bi bi-bank"></i></span>
+                                    <input type="number" class="form-control" id="financiamento" value="0" min="0" step="0.01">
+                                </div>
+                                <small class="form-text">Valor da parcela mensal, se houver.</small>
+                            </div>
                         </div>
 
                         <div class="mb-3">
-                            <label for="valorVeiculo" class="form-label">Valor do veículo (R$)</label>
-                            <input type="number" class="form-control" id="valorVeiculo" value="50000" min="0" step="0.01">
-                            <small class="form-text text-muted">Valor atual do veículo para cálculo de depreciação.</small>
+                            <label for="lucroEsperado" class="form-label">Lucro / Salário Desejado (R$)</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="bi bi-wallet2"></i></span>
+                                <input type="number" class="form-control" id="lucroEsperado" value="4000" min="0" step="0.01">
+                            </div>
+                            <small class="form-text">Sua meta de remuneração líquida por mês.</small>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="licenciamentoAnual" class="form-label">Licenciamento Anual + IPVA (R$)</label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="bi bi-card-list"></i></span>
+                                    <input type="number" class="form-control" id="licenciamentoAnual" value="1300" min="0" step="0.01">
+                                </div>
+                                <small class="form-text">Custos anuais de taxas do estado.</small>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label for="seguroAnual" class="form-label">Seguro Anual (R$)</label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="bi bi-shield-check"></i></span>
+                                    <input type="number" class="form-control" id="seguroAnual" value="2000" min="0" step="0.01">
+                                </div>
+                                <small class="form-text">Custo anual da proteção veicular.</small>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="custoPneus" class="form-label">Custo Troca 4 Pneus (R$)</label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="bi bi-disc"></i></span>
+                                    <input type="number" class="form-control" id="custoPneus" value="2500" min="0" step="0.01">
+                                </div>
+                                <small class="form-text">Valor total do jogo com serviços.</small>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label for="vidaUtilPneus" class="form-label">Vida Útil dos Pneus (Km)</label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="bi bi-signpost-split"></i></span>
+                                    <input type="number" class="form-control" id="vidaUtilPneus" value="50000" min="1" step="1">
+                                </div>
+                                <small class="form-text">Km rodados até a troca.</small>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="custoOleo" class="form-label">Custo da Troca de Óleo (R$)</label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="bi bi-droplet-fill"></i></span>
+                                    <input type="number" class="form-control" id="custoOleo" value="400" min="0" step="0.01">
+                                </div>
+                                <small class="form-text">Custo médio por troca (com filtros).</small>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label for="frequenciaOleo" class="form-label">Frequência da Troca (Km)</label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="bi bi-arrow-repeat"></i></span>
+                                    <input type="number" class="form-control" id="frequenciaOleo" value="10000" min="1" step="1">
+                                </div>
+                                <small class="form-text">Intervalo de troca recomendado.</small>
+                            </div>
                         </div>
 
                         <div class="mb-3">
-                            <label for="depreciacao" class="form-label">Depreciação do veículo (%)</label>
-                            <input type="number" class="form-control" id="depreciacao" value="12" min="0" step="0.01">
-                            <small class="form-text text-muted">Percentual de depreciação anual. Veículos em aplicativos chegam a depreciar 20% por ano.</small>
-                        </div>
-
-                        <div class="mb-3">
-                            <label for="financiamento" class="form-label">Financiamento/Consórcio (R$)</label>
-                            <input type="number" class="form-control" id="financiamento" value="0" min="0" step="0.01">
-                            <small class="form-text text-muted">Valor da prestação do financiamento ou consórcio mensal.</small>
-                        </div>
-
-                        <div class="mb-3">
-                            <label for="lucroEsperado" class="form-label">Lucro/Salário Desejado (R$)</label>
-                            <input type="number" class="form-control" id="lucroEsperado" value="4000" min="0" step="0.01">
-                            <small class="form-text text-muted">Remuneração mínima mensal esperada pelo trabalho.</small>
-                        </div>
-
-                        <div class="mb-3">
-                            <label for="licenciamentoAnual" class="form-label">Licenciamento Anual (R$)</label>
-                            <input type="number" class="form-control" id="licenciamentoAnual" value="1300" min="0" step="0.01">
-                            <small class="form-text text-muted">Valor anual cobrado com IPVA e seguro obrigatório.</small>
-                        </div>
-
-                        <div class="mb-3">
-                            <label for="seguroAnual" class="form-label">Seguro Anual (R$)</label>
-                            <input type="number" class="form-control" id="seguroAnual" value="2000" min="0" step="0.01">
-                            <small class="form-text text-muted">Valor total anual gasto em seguro particular.</small>
-                        </div>
-
-                        <div class="mb-3">
-                            <label for="custoPneus" class="form-label">Custo troca 4 Pneus (R$)</label>
-                            <input type="number" class="form-control" id="custoPneus" value="2500" min="0" step="0.01">
-                            <small class="form-text text-muted">Inclua o custo de 4 pneus, válvulas, alinhamento e balanceamento.</small>
-                        </div>
-
-                        <div class="mb-3">
-                            <label for="vidaUtilPneus" class="form-label">Vida Útil dos Pneus (Km)</label>
-                            <input type="number" class="form-control" id="vidaUtilPneus" value="50000" min="1" step="1">
-                            <small class="form-text text-muted">Quantidade máxima de Km percorridos para a troca dos pneus.</small>
-                        </div>
-
-                        <div class="mb-3">
-                            <label for="custoOleo" class="form-label">Custo da Troca de Óleo (R$)</label>
-                            <input type="number" class="form-control" id="custoOleo" value="400" min="0" step="0.01">
-                            <small class="form-text text-muted">Custo com óleo, filtro de óleo, filtro de ar e demais peças.</small>
-                        </div>
-
-                        <div class="mb-3">
-                            <label for="frequenciaOleo" class="form-label">Frequência da Troca de Óleo (Km)</label>
-                            <input type="number" class="form-control" id="frequenciaOleo" value="10000" min="1" step="1">
-                            <small class="form-text text-muted">Em quantos Km é feita a troca do óleo.</small>
-                        </div>
-
-                        <div class="mb-3">
-                            <label for="manutencaoAnual" class="form-label">Manutenção Anual (R$)</label>
-                            <input type="number" class="form-control" id="manutencaoAnual" value="3000" min="0" step="0.01">
-                            <small class="form-text text-muted">Gasto anual com peças e mão de obra, oriundos de desgastes e acidentes.</small>
+                            <label for="manutencaoAnual" class="form-label">Manutenção Anual Extra (R$)</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="bi bi-tools"></i></span>
+                                <input type="number" class="form-control" id="manutencaoAnual" value="3000" min="0" step="0.01">
+                            </div>
+                            <small class="form-text">Outras peças, revisões periódicas e mão de obra.</small>
                         </div>
                     </div>
 
                     <div class="form-section">
-                        <h2 class="mb-3 text-primary">Dados do Combustível</h2>
+                        <h2 class="text-primary">Dados do Combustível</h2>
 
-                        <div class="mb-3">
-                            <label for="valorCombustivel" class="form-label">Valor Médio do Combustível (R$)</label>
-                            <input type="number" class="form-control" id="valorCombustivel" value="5.80" min="0" step="0.01">
-                            <small class="form-text text-muted">Valor médio por litro do combustível.</small>
-                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="valorCombustivel" class="form-label">Preço Médio do Litro (R$)</label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="bi bi-fuel-pump"></i></span>
+                                    <input type="number" class="form-control" id="valorCombustivel" value="5.80" min="0" step="0.01">
+                                </div>
+                                <small class="form-text">Valor médio pago por litro.</small>
+                            </div>
 
-                        <div class="mb-3">
-                            <label for="consumoCombustivel" class="form-label">Consumo Médio do Veículo (Km/L)</label>
-                            <input type="number" class="form-control" id="consumoCombustivel" value="11" min="0.1" step="0.01">
-                            <small class="form-text text-muted">Consumo médio do veículo com o combustível utilizado.</small>
+                            <div class="col-md-6 mb-3">
+                                <label for="consumoCombustivel" class="form-label">Consumo Médio (Km/L)</label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="bi bi-lightning-charge"></i></span>
+                                    <input type="number" class="form-control" id="consumoCombustivel" value="11" min="0.1" step="0.01">
+                                </div>
+                                <small class="form-text">Média do veículo em Km por litro.</small>
+                            </div>
                         </div>
                     </div>
 
                     <div class="d-grid gap-2 d-md-flex justify-content-md-center mb-5">
-                        <button class="btn btn-primary me-md-2" type="button" id="btnSalvar"><i class="bi bi-save me-2"></i> Salvar</button>
+                        <button class="btn btn-primary btn-lg" type="button" id="btnSalvar">
+                            <i class="bi bi-save me-2"></i> Salvar Dados
+                        </button>
                     </div>
 
                 </div>
+
+                <!-- Right Column: Sticky Dashboard Results (5/12 width) -->
+                <div class="col-lg-5">
+                    <div class="dashboard-card">
+                        
+                        <!-- Cost Display -->
+                        <div class="cost-display-container">
+                            <div class="cost-label">Custo Total por Km</div>
+                            <input type="text" class="cost-val border-0 bg-transparent text-center w-100 p-0" id="custoTotalKm" value="R$ 0,00" readonly>
+                        </div>
+
+                        <!-- Cost Breakdown Visual -->
+                        <div class="breakdown-title">
+                            <i class="bi bi-pie-chart-fill me-2 text-primary"></i> Detalhamento dos Custos
+                        </div>
+
+                        <div class="breakdown-list">
+                            <!-- Fuel Breakdown -->
+                            <div class="breakdown-item">
+                                <div class="breakdown-info">
+                                    <span class="breakdown-name"><i class="bi bi-fuel-pump-fill" style="color: #f59e0b;"></i> Combustível</span>
+                                    <span class="breakdown-val" id="breakdown-combustivel-val">R$ 0,00 (0%)</span>
+                                </div>
+                                <div class="progress-thin">
+                                    <div class="progress-bar-glow" id="breakdown-combustivel-bar" style="width: 0%; background-color: #f59e0b;"></div>
+                                </div>
+                            </div>
+
+                            <!-- Vehicle & Depreciation Breakdown -->
+                            <div class="breakdown-item">
+                                <div class="breakdown-info">
+                                    <span class="breakdown-name"><i class="bi bi-graph-down-arrow" style="color: #ef4444;"></i> Depreciação / Financ.</span>
+                                    <span class="breakdown-val" id="breakdown-veiculo-val">R$ 0,00 (0%)</span>
+                                </div>
+                                <div class="progress-thin">
+                                    <div class="progress-bar-glow" id="breakdown-veiculo-bar" style="width: 0%; background-color: #ef4444;"></div>
+                                </div>
+                            </div>
+
+                            <!-- Target Profit Breakdown -->
+                            <div class="breakdown-item">
+                                <div class="breakdown-info">
+                                    <span class="breakdown-name"><i class="bi bi-cash-stack" style="color: #10b981;"></i> Salário / Lucro</span>
+                                    <span class="breakdown-val" id="breakdown-lucro-val">R$ 0,00 (0%)</span>
+                                </div>
+                                <div class="progress-thin">
+                                    <div class="progress-bar-glow" id="breakdown-lucro-bar" style="width: 0%; background-color: #10b981;"></div>
+                                </div>
+                            </div>
+
+                            <!-- Maintenance / Consumables Breakdown -->
+                            <div class="breakdown-item">
+                                <div class="breakdown-info">
+                                    <span class="breakdown-name"><i class="bi bi-wrench-adjustable" style="color: #3b82f6;"></i> Pneus & Manutenção</span>
+                                    <span class="breakdown-val" id="breakdown-manutencao-val">R$ 0,00 (0%)</span>
+                                </div>
+                                <div class="progress-thin">
+                                    <div class="progress-bar-glow" id="breakdown-manutencao-bar" style="width: 0%; background-color: #3b82f6;"></div>
+                                </div>
+                            </div>
+
+                            <!-- Taxes & Insurances Breakdown -->
+                            <div class="breakdown-item">
+                                <div class="breakdown-info">
+                                    <span class="breakdown-name"><i class="bi bi-shield-lock-fill" style="color: #8b5cf6;"></i> Seguro & Taxas</span>
+                                    <span class="breakdown-val" id="breakdown-taxas-val">R$ 0,00 (0%)</span>
+                                </div>
+                                <div class="progress-thin">
+                                    <div class="progress-bar-glow" id="breakdown-taxas-bar" style="width: 0%; background-color: #8b5cf6;"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Statistics Grid -->
+                        <div class="stats-grid">
+                            <div class="stat-box">
+                                <small>Custo Operacional Mensal</small>
+                                <span id="stat-custo-operacional">R$ 0,00</span>
+                            </div>
+                            <div class="stat-box">
+                                <small>Faturamento Mínimo Rec.</small>
+                                <span id="stat-faturamento-minimo">R$ 0,00</span>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
             </div>
         </main>
-
-        <footer class="fixed-bottom-bar text-center">
-            <div class="container">
-                <div class="row align-items-center">
-                    <div class="col text-start">
-                        <label for="custoTotalKm" class="form-label mb-0 fs-5">Custo Total/Km:</label>
-                    </div>
-                    <div class="col-auto">
-                        <input type="text" class="form-control form-control-lg text-end" id="custoTotalKm" value="R$ 0,00" readonly>
-                    </div>
-                </div>
-            </div>
-        </footer>
+        
+        <div style="height: 4rem;"></div>
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
